@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="r1Gev8FUjWKdn8m43y7dj18DkxrwIXqpJoa7RUJ3Sjo" />
-    <title>Mandalina OS - Resmi Web Sitesi</title>
+    <title>Mandalina OS 27 - Resmi Web Sitesi</title>
     <style>
         :root {
             --bg-color: #06080c;
@@ -13,6 +13,7 @@
             --accent-orange: #ff6f00;
             --accent-cyan: #00f0ff;
             --accent-purple: #a855f7;
+            --accent-green: #10b981;
             --text-main: #e6edf3;
             --text-sub: #8b949e;
         }
@@ -55,21 +56,29 @@
             display: flex; justify-content: space-between; align-items: center; z-index: 1000;
         }
 
-        .logo { font-size: 20px; font-weight: bold; color: var(--accent-orange); text-shadow: 0 0 10px rgba(255, 111, 0, 0.4); }
+        .logo { font-size: 20px; font-weight: bold; color: var(--accent-orange); text-shadow: 0 0 10px rgba(255, 111, 0, 0.4); display: flex; align-items: center; gap: 8px; }
+        .nav-links { display: flex; align-items: center; flex-wrap: wrap; }
         .nav-links a, .nav-links span { color: var(--text-sub); text-decoration: none; margin-left: 15px; font-size: 14px; transition: color 0.3s; cursor: pointer; }
         .nav-links a:hover, .nav-links span:hover { color: var(--accent-cyan); }
 
         .nav-user-badge {
-            display: flex; align-items: center; gap: 8px; background: rgba(0, 240, 255, 0.1);
+            display: none; align-items: center; gap: 8px; background: rgba(0, 240, 255, 0.1);
             border: 1px solid var(--accent-cyan); padding: 4px 12px; border-radius: 20px; cursor: pointer;
         }
+
+        .nav-login-btn {
+            background: rgba(255, 111, 0, 0.15); border: 1px solid var(--accent-orange);
+            color: var(--accent-orange) !important; padding: 5px 14px; border-radius: 20px;
+            font-weight: bold; font-size: 13px; cursor: pointer; transition: 0.3s;
+        }
+        .nav-login-btn:hover { background: var(--accent-orange); color: #fff !important; }
 
         .nav-user-avatar { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 
         .auth-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(6, 8, 12, 0.9); backdrop-filter: blur(12px);
-            display: flex; justify-content: center; align-items: center; z-index: 2000;
+            background: rgba(6, 8, 12, 0.88); backdrop-filter: blur(12px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
         }
 
         .auth-card {
@@ -89,28 +98,75 @@
         }
 
         .btn-danger { background: #da3633 !important; }
+        .btn-close { background: #374151 !important; }
 
-        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px 20px; }
-        .glitch-badge { display: inline-block; background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
-        h1.hero-title { font-size: 52px; margin: 0; color: var(--accent-orange); text-shadow: 0 0 30px rgba(255, 111, 0, 0.5); font-weight: 800; }
-        p.hero-subtitle { font-size: 18px; color: var(--text-sub); max-width: 600px; margin: 20px 0 40px 0; }
+        .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px 20px; }
+        .glitch-badge { display: inline-block; background: rgba(255, 111, 0, 0.15); color: var(--accent-orange); border: 1px solid var(--accent-orange); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; letter-spacing: 0.5px; }
+        
+        .hero-logo-box {
+            max-width: 420px; width: 90%; margin: 10px auto 25px auto;
+            border-radius: 20px; overflow: hidden;
+            border: 2px solid rgba(255, 111, 0, 0.45);
+            box-shadow: 0 0 40px rgba(255, 111, 0, 0.25);
+        }
+        .hero-logo-box img { width: 100%; display: block; }
+
+        h1.hero-title { font-size: 50px; margin: 0; color: var(--accent-orange); text-shadow: 0 0 30px rgba(255, 111, 0, 0.5); font-weight: 800; }
+        p.hero-subtitle { font-size: 18px; color: var(--text-sub); max-width: 680px; margin: 18px 0 35px 0; }
         .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
 
         .btn { padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; border: none; }
+        .btn:hover { transform: translateY(-2px); }
         .btn-orange { background: linear-gradient(135deg, #ff6f00, #ff8f00); color: white; box-shadow: 0 4px 20px rgba(255, 111, 0, 0.4); }
         .btn-cyan { background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+        .btn-disabled { background: rgba(255, 255, 255, 0.06); color: var(--text-sub); border: 1px solid rgba(255, 255, 255, 0.15); cursor: not-allowed; }
+        .btn-disabled:hover { transform: none; }
 
-        .section { max-width: 1000px; margin: 0 auto; padding: 80px 20px; }
-        .section-title { font-size: 32px; color: var(--accent-orange); text-align: center; margin-bottom: 50px; }
+        .section { max-width: 1100px; margin: 0 auto; padding: 75px 20px; }
+        .section-title { font-size: 32px; color: var(--accent-orange); text-align: center; margin-bottom: 12px; }
+        .section-desc { text-align: center; color: var(--text-sub); max-width: 650px; margin: 0 auto 45px auto; font-size: 15px; }
+        
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; position: relative; }
-        .card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; background: #000; }
+        .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .card-img { width: 100%; height: 185px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; background: #0d1117; }
+        
+        .status-pill {
+            position: absolute; top: 18px; right: 18px;
+            padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: bold;
+            background: rgba(255, 111, 0, 0.2); color: var(--accent-orange); border: 1px solid var(--accent-orange);
+            backdrop-filter: blur(6px);
+        }
+        .status-live { background: rgba(16, 185, 129, 0.2); color: #34d399; border-color: #10b981; }
+
+        .feature-list { list-style: none; padding: 0; margin: 12px 0 20px 0; font-size: 14px; color: var(--text-sub); }
+        .feature-list li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+        .feature-list li::before { content: "✦"; position: absolute; left: 0; color: var(--accent-orange); }
+
+        .badge-27-visual {
+            width: 100%; height: 185px; border-radius: 10px; margin-bottom: 15px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: radial-gradient(circle at center, rgba(255,111,0,0.22), #0d1117 75%);
+            border: 1px solid rgba(255, 111, 0, 0.25);
+        }
+        .circle-27 {
+            width: 78px; height: 78px; border-radius: 50%;
+            background: linear-gradient(135deg, #ff6f00, #d95300);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 32px; font-weight: 900; color: #1a0b00;
+            box-shadow: 0 0 25px rgba(255, 111, 0, 0.5); margin-bottom: 8px;
+        }
+
         footer { text-align: center; padding: 30px; border-top: 1px solid var(--card-border); color: var(--text-sub); font-size: 13px; background: rgba(6, 8, 12, 0.9); }
+
+        @media (max-width: 768px) {
+            h1.hero-title { font-size: 36px; }
+            nav { padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
+        }
     </style>
 
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="https://gstatic.com"></script>
+    <script src="https://cloudflare.com"></script>
 </head>
 <body>
 
@@ -120,202 +176,3 @@
         <div class="glow-orb orb-3"></div>
     </div>
 
-    <!-- GİRİŞ / KAYIT PENCERESİ -->
-    <div class="auth-overlay" id="authModal">
-        <div class="auth-card">
-            <h2 style="color: var(--accent-orange); margin-top: 0;">Mandalina OS Portal</h2>
-            <p style="color: var(--text-sub); font-size: 13px;">Giriş Yapın veya Kaydolun</p>
-            <input type="text" id="authUsername" placeholder="Kullanıcı Adı">
-            <input type="password" id="authPassword" placeholder="Şifre">
-            <label style="font-size: 12px; color: var(--text-sub); display: block; text-align: left; margin-bottom: 4px;">Profil Resmi (İsteğe Bağlı):</label>
-            <input type="file" id="authAvatar" accept="image/*" style="margin-bottom: 10px; font-size: 12px; color: var(--text-sub);">
-            <button onclick="kayitVeyaGirisYap()">Giriş Yap / Kaydol</button>
-        </div>
-    </div>
-
-    <!-- HESAP DÜZENLEME & SİLME MODALI -->
-    <div class="auth-overlay" id="editProfileModal" style="display:none;">
-        <div class="auth-card">
-            <h2 style="color: var(--accent-cyan); margin-top: 0;">Hesap Düzenle / Sil</h2>
-            <input type="text" id="newUsername" placeholder="Yeni Kullanıcı Adı">
-            <input type="password" id="newPassword" placeholder="Yeni Şifre">
-            <label style="font-size: 12px; color: var(--text-sub); display: block; text-align: left; margin-bottom: 4px;">Profil Resmi Değiştir:</label>
-            <input type="file" id="newAvatar" accept="image/*" style="margin-bottom: 10px; font-size: 12px; color: var(--text-sub);">
-            <button onclick="hesapGuncelle()">Güncelle ve Kaydet</button>
-            <button class="btn-danger" onclick="hesapSil()">🗑️ Hesabı Sil</button>
-            <button onclick="document.getElementById('editProfileModal').style.display='none'" style="background:#555;">Kapat</button>
-        </div>
-    </div>
-
-    <nav>
-        <div class="logo">🍊 Mandalina OS</div>
-        <div class="nav-links" style="display: flex; align-items: center;">
-            <div id="navUserBadge" class="nav-user-badge" onclick="document.getElementById('editProfileModal').style.display='flex'">
-                <img id="navAvatarImg" src="https://api.dicebear.com/7.x/identicon/svg?seed=user" class="nav-user-avatar">
-                <span id="userStatusNav" style="color: var(--accent-cyan); font-weight: bold; margin: 0;"></span>
-            </div>
-            <a href="#hakkinda">Hakkında</a>
-            <a href="#surumler">Sürümler (GLITCH BETA)</a>
-            <a href="destek/">Canlı Destek Hattı</a>
-            <span onclick="cikisYap()" style="color:#da3633; margin-left:15px;">Çıkış</span>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <div class="glitch-badge">YENİ NESİL: KOD ADI GLITCH (BETA YAYINDA)</div>
-        <h1 class="hero-title">MANDALİNA OS GLITCH</h1>
-        <p class="hero-subtitle">Linux çekirdekli, sıfırdan inşa edilen bağımsız GLITCH beta sürümü şimdi indirilebilir! Sistemini hızlandır, tamir et ve keşfet.</p>
-        
-        <div class="hero-buttons">
-            <a href="https://drive.google.com/file/d/1az4PAr6GAp3urn_YJWUn7mdDf-ciOfgs/view?usp=sharing" target="_blank" class="btn btn-orange" style="font-size: 17px; padding: 16px 32px;">
-                🚀 GLITCH Beta İndir (.ISO / ZIP)
-            </a>
-            <a href="destek/" class="btn btn-cyan">
-                📞 Canlı Destek & İletişim Hattı
-            </a>
-        </div>
-    </section>
-
-    <section class="section" id="hakkinda">
-        <h2 class="section-title">Proje Hakkında</h2>
-        <div style="background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 16px; color: var(--text-sub);">
-            <p>Mandalina OS, hafif ve özelleştirilebilir bir işletim sistemi projesidir. 3.0 sürümü Visual Basic altyapısıyla başlarken; yeni nesil <strong>GLITCH</strong> sürümü tamamen özelleştirilmiş <strong>Linux</strong> altyapısı üzerine inşa edilmektedir.</p>
-        </div>
-    </section>
-
-    <section class="section" id="surumler">
-        <h2 class="section-title">Mandalina OS Sürümleri</h2>
-        <div class="card-grid">
-            <div class="card" style="border: 2px solid var(--accent-cyan); box-shadow: 0 0 20px rgba(0,240,255,0.2);">
-                <img src="mandalinaos-glitch.png" alt="GLITCH Beta" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/121824/00f0ff?text=GLITCH+BETA'">
-                <h3 style="color: var(--accent-cyan);">Kod Adı: GLITCH (BETA)</h3>
-                <p>Linux Tabanlı Yeni Nesil Sürüm. En güncel beta paketleriyle yayında!</p>
-                <a href="https://drive.google.com/file/d/1az4PAr6GAp3urn_YJWUn7mdDf-ciOfgs/view?usp=sharing" target="_blank" class="btn btn-cyan" style="width:100%; justify-content:center;">GLITCH Beta İndir</a>
-            </div>
-            <div class="card">
-                <img src="Mandalinaos 3.0-walper.png" alt="Mandalina OS 3.0" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/161b22/ff6f00?text=Mandalina+OS+3.0'">
-                <h3>Mandalina OS 3.0</h3>
-                <p>Visual Basic altyapılı klasik stabil sürüm (.EXE).</p>
-                <a href="https://drive.google.com/file/d/10v1qK8se-7l9hU7crPRPsSUcyYLVkIyL/view?usp=sharing" target="_blank" class="btn btn-orange" style="width:100%; justify-content:center;">İndir (.EXE)</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>Mandalina OS Project &copy; 2026 - Baş Geliştirici & Sistem Yöneticisi: Muhammed</p>
-    </footer>
-
-    <script>
-        const firebaseConfig = { databaseURL: "https://mandalina-os-web-default-rtdb.firebaseio.com/" };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-
-        window.onload = function() {
-            const user = localStorage.getItem('mandalinos_user');
-            if (user) {
-                document.getElementById('authModal').style.display = 'none';
-                document.getElementById('userStatusNav').innerText = user;
-                
-                db.ref(`users/${user}`).once('value', (snapshot) => {
-                    if (snapshot.exists() && snapshot.val().avatar) {
-                        document.getElementById('navAvatarImg').src = snapshot.val().avatar;
-                    } else {
-                        document.getElementById('navAvatarImg').src = 'https://api.dicebear.com/7.x/identicon/svg?seed=' + user;
-                    }
-                });
-            } else {
-                document.getElementById('authModal').style.display = 'flex';
-            }
-        };
-
-        function kayitVeyaGirisYap() {
-            const username = document.getElementById('authUsername').value.trim();
-            const password = document.getElementById('authPassword').value.trim();
-            const avatarFile = document.getElementById('authAvatar').files[0];
-
-            if (!username || !password) {
-                alert("Lütfen kullanıcı adı ve şifrenizi girin kanka!");
-                return;
-            }
-
-            const encryptedPassword = CryptoJS.AES.encrypt(password, 'mandalina_secret_key_2026').toString();
-
-            const saveUserData = (avatarData) => {
-                db.ref(`users/${username}`).set({
-                    user: username,
-                    pass: encryptedPassword,
-                    avatar: avatarData || ('https://api.dicebear.com/7.x/identicon/svg?seed=' + username),
-                    updatedAt: Date.now()
-                }).then(() => {
-                    localStorage.setItem('mandalinos_user', username);
-                    location.reload();
-                });
-            };
-
-            if (avatarFile) {
-                const reader = new FileReader();
-                reader.onload = (e) => saveUserData(e.target.result);
-                reader.readAsDataURL(avatarFile);
-            } else {
-                saveUserData(null);
-            }
-        }
-
-        function hesapGuncelle() {
-            const oldUser = localStorage.getItem('mandalinos_user');
-            const newUser = document.getElementById('newUsername').value.trim() || oldUser;
-            const newPass = document.getElementById('newPassword').value.trim();
-            const avatarFile = document.getElementById('newAvatar').files[0];
-
-            const updateUser = (avatarData) => {
-                const encryptedPassword = newPass ? CryptoJS.AES.encrypt(newPass, 'mandalina_secret_key_2026').toString() : null;
-                
-                db.ref(`users/${oldUser}`).once('value', (snapshot) => {
-                    const currentData = snapshot.val() || {};
-                    const finalPass = encryptedPassword || currentData.pass;
-                    const finalAvatar = avatarData || currentData.avatar;
-
-                    if (oldUser !== newUser) {
-                        db.ref(`users/${oldUser}`).remove();
-                    }
-
-                    db.ref(`users/${newUser}`).set({
-                        user: newUser,
-                        pass: finalPass,
-                        avatar: finalAvatar,
-                        updatedAt: Date.now()
-                    }).then(() => {
-                        localStorage.setItem('mandalinos_user', newUser);
-                        alert("Hesap bilgilerin başarıyla güncellendi!");
-                        location.reload();
-                    });
-                });
-            };
-
-            if (avatarFile) {
-                const reader = new FileReader();
-                reader.onload = (e) => updateUser(e.target.result);
-                reader.readAsDataURL(avatarFile);
-            } else {
-                updateUser(null);
-            }
-        }
-
-        function hesapSil() {
-            const user = localStorage.getItem('mandalinos_user');
-            if (confirm(`${user} hesabını ve verilerini tamamen silmek istediğine emin misin?`)) {
-                db.ref(`users/${user}`).remove().then(() => {
-                    localStorage.removeItem('mandalinos_user');
-                    alert("Hesabın başarıyla silindi kanka.");
-                    location.reload();
-                });
-            }
-        }
-
-        function cikisYap() {
-            localStorage.removeItem('mandalinos_user');
-            location.reload();
-        }
-    </script>
-</body>
-</html>
