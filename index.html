@@ -23,6 +23,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: var(--bg-color); color: var(--text-main);
             margin: 0; padding: 0; line-height: 1.6; overflow-x: hidden; position: relative;
+            transition: background 0.6s ease;
         }
 
         .bg-glow {
@@ -90,20 +91,27 @@
 
         .btn-danger { background: #da3633 !important; }
 
-        .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px 20px; }
-        .glitch-badge { display: inline-block; background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; }
-        h1.hero-title { font-size: 52px; margin: 0; color: var(--accent-orange); text-shadow: 0 0 30px rgba(255, 111, 0, 0.5); font-weight: 800; }
-        p.hero-subtitle { font-size: 18px; color: var(--text-sub); max-width: 600px; margin: 20px 0 40px 0; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 120px 20px 60px 20px; position: relative; }
+        .glitch-badge { display: inline-block; background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: bold; margin-bottom: 15px; animation: pulse 2.5s infinite; }
+        @keyframes pulse { 0%, 100% { box-shadow: 0 0 10px rgba(0,240,255,0.3); } 50% { box-shadow: 0 0 25px rgba(0,240,255,0.7); } }
+        h1.hero-title { font-size: 64px; margin: 0; color: var(--accent-orange); text-shadow: 0 0 30px rgba(255, 111, 0, 0.5); font-weight: 800; letter-spacing: -1px; }
+        p.hero-subtitle { font-size: 18px; color: var(--text-sub); max-width: 650px; margin: 20px 0 40px 0; }
         .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
 
         .btn { padding: 14px 28px; border-radius: 8px; font-size: 15px; font-weight: bold; text-decoration: none; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; border: none; }
         .btn-orange { background: linear-gradient(135deg, #ff6f00, #ff8f00); color: white; box-shadow: 0 4px 20px rgba(255, 111, 0, 0.4); }
+        .btn-orange:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255, 111, 0, 0.6); }
         .btn-cyan { background: rgba(0, 240, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+        .btn-cyan:hover { background: rgba(0, 240, 255, 0.2); transform: translateY(-3px); }
+        .btn-purple { background: rgba(168, 85, 247, 0.15); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+        .btn-purple:hover { background: rgba(168, 85, 247, 0.3); transform: translateY(-3px); }
 
-        .section { max-width: 1000px; margin: 0 auto; padding: 80px 20px; }
-        .section-title { font-size: 32px; color: var(--accent-orange); text-align: center; margin-bottom: 50px; }
+        .section { max-width: 1100px; margin: 0 auto; padding: 80px 20px; }
+        .section-title { font-size: 36px; color: var(--accent-orange); text-align: center; margin-bottom: 15px; text-shadow: 0 0 20px rgba(255,111,0,0.3); }
+        .section-sub { text-align: center; color: var(--text-sub); margin-bottom: 50px; font-size: 15px; }
         .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; position: relative; }
+        .card { background: var(--card-bg); backdrop-filter: blur(12px); border: 1px solid var(--card-border); border-radius: 16px; padding: 25px; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 40px rgba(0,240,255,0.2); }
         .card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; background: #000; }
         footer { text-align: center; padding: 30px; border-top: 1px solid var(--card-border); color: var(--text-sub); font-size: 13px; background: rgba(6, 8, 12, 0.9); }
 
@@ -118,6 +126,13 @@
             border: 1px solid var(--accent-purple); padding: 3px 12px; border-radius: 20px;
             font-size: 11px; font-weight: bold; margin-bottom: 8px;
         }
+        .badge-soon {
+            display: inline-block; background: rgba(255, 111, 0, 0.15); color: #ffaa4c;
+            border: 1px solid var(--accent-orange); padding: 3px 12px; border-radius: 20px;
+            font-size: 11px; font-weight: bold; margin-bottom: 8px;
+            animation: pulseOrange 2.5s infinite;
+        }
+        @keyframes pulseOrange { 0%, 100% { box-shadow: 0 0 5px rgba(255,111,0,0.3); } 50% { box-shadow: 0 0 18px rgba(255,111,0,0.6); } }
 
         .warning-banner {
             background: rgba(218, 54, 51, 0.1); border: 1px solid #da3633;
@@ -125,6 +140,57 @@
             color: #ff9e9e; font-size: 14px; line-height: 1.6;
         }
         .warning-banner strong { color: #ff6b6b; }
+
+        /* 27 Ailesi için özel grid */
+        .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .family-card { background: linear-gradient(145deg, rgba(18,24,36,0.9), rgba(10,15,25,0.9)); border: 1px solid var(--accent-orange); border-radius: 16px; padding: 25px; position: relative; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
+        .family-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-orange), var(--accent-cyan), var(--accent-purple)); }
+        .family-card:hover { transform: translateY(-5px); box-shadow: 0 0 40px rgba(255,111,0,0.3); }
+        .family-card h3 { color: var(--accent-orange); margin-top: 10px; }
+        .family-card .feat-list { list-style: none; padding: 0; margin: 15px 0; font-size: 13px; color: var(--text-sub); }
+        .family-card .feat-list li { padding: 4px 0; display: flex; align-items: flex-start; gap: 8px; }
+        .family-card .feat-list li::before { content: '✓'; color: var(--accent-cyan); font-weight: bold; }
+        .btn-disabled { background: #2a2f3a; color: #6b7280; cursor: not-allowed; border: 1px solid #3a3f4a; padding: 12px 24px; border-radius: 8px; font-weight: bold; width: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+
+        /* ÖZEL KOD KUTUSU */
+        .secret-section { margin: 40px 0; text-align: center; }
+        .secret-input-wrap { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; }
+        .secret-input-wrap input { flex: 1; padding: 14px 18px; background: rgba(0,0,0,0.5); border: 1px solid var(--accent-purple); color: #fff; border-radius: 10px; font-size: 14px; outline: none; }
+        .secret-input-wrap input:focus { border-color: var(--accent-cyan); box-shadow: 0 0 15px rgba(0,240,255,0.3); }
+        .secret-input-wrap button { padding: 14px 24px; background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); border: none; color: #fff; font-weight: bold; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
+        .secret-input-wrap button:hover { transform: scale(1.05); }
+
+        /* Sürpriz Mod (renkli tema) */
+        body.rainbow-mode {
+            --accent-orange: #ff00ff;
+            --accent-cyan: #00ff88;
+            --accent-purple: #ffcc00;
+        }
+        body.rainbow-mode .bg-glow {
+            background-image: 
+                linear-gradient(rgba(255, 0, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+        }
+        body.rainbow-mode .orb-1 { background: #ff00ff; animation-duration: 4s; }
+        body.rainbow-mode .orb-2 { background: #00ff88; animation-duration: 5s; }
+        body.rainbow-mode .orb-3 { background: #ffcc00; animation-duration: 6s; }
+        body.rainbow-mode .logo { color: #ff00ff; text-shadow: 0 0 20px #ff00ff; }
+        body.rainbow-mode h1.hero-title { color: #ffcc00; text-shadow: 0 0 30px #ff00ff; animation: rainbowText 3s infinite; }
+        @keyframes rainbowText { 0%, 100% { color: #ff00ff; } 33% { color: #00ff88; } 66% { color: #ffcc00; } }
+
+        .surprise-banner {
+            display: none; background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,136,0.2), rgba(255,204,0,0.2));
+            border: 2px solid #ff00ff; border-radius: 16px; padding: 30px; margin: 40px 0;
+            text-align: center; animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(255,0,255,0.5);
+        }
+        .surprise-banner.show { display: block; }
+        .surprise-banner h2 { color: #ff00ff; font-size: 32px; margin: 0 0 15px; text-shadow: 0 0 20px #ff00ff; }
+        .surprise-banner p { color: #fff; font-size: 18px; margin: 10px 0; }
+        .surprise-banner .emoji { font-size: 60px; display: block; margin: 15px 0; }
+
+        /* Hero görseli */
+        .hero-image { max-width: 500px; margin: 40px auto 0; border-radius: 16px; box-shadow: 0 0 40px rgba(255,111,0,0.4); border: 1px solid rgba(255,111,0,0.3); }
     </style>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -139,7 +205,7 @@
         <div class="glow-orb orb-3"></div>
     </div>
 
-    <!-- GİRİŞ / KAYIT PENCERESİ (varsayılan olarak gizli, sadece butonla açılır) -->
+    <!-- GİRİŞ / KAYIT PENCERESİ (varsayılan olarak gizli) -->
     <div class="auth-overlay" id="authModal" style="display:none;">
         <div class="auth-card">
             <h2 style="color: var(--accent-orange); margin-top: 0;">Mandalina OS Portal</h2>
@@ -176,36 +242,111 @@
             </div>
             <span id="loginNavBtn" onclick="document.getElementById('authModal').style.display='flex'" style="color: var(--accent-cyan); font-weight: bold;">Giriş Yap / Kaydol</span>
             <a href="#hakkinda">Hakkında</a>
+            <a href="#aile">27 Ailesi</a>
             <a href="#surumler">Sürümler</a>
-            <a href="destek/">Canlı Destek Hattı</a>
+            <a href="destek/">Destek</a>
             <span id="logoutNavBtn" onclick="cikisYap()" style="color:#da3633; margin-left:15px; display:none;">Çıkış</span>
         </div>
     </nav>
 
     <section class="hero">
-        <div class="glitch-badge">YENİ NESİL: KOD ADI GLITCH (FINAL) · MANDALİNA OS 27 YOLDA</div>
+        <div class="glitch-badge">🚀 MANDALİNA OS 27 YOLDA · 1 OCAK 2027</div>
         <h1 class="hero-title">MANDALİNA OS</h1>
-        <p class="hero-subtitle">Linux çekirdekli, sıfırdan inşa edilen bağımsız işletim sistemi. GLITCH final sürümü ve Mandalina OS 3.0 arşivde; Mandalina OS 27 ise 1 Ocak 2027'de geliyor!</p>
+        <p class="hero-subtitle">Linux çekirdekli, sıfırdan inşa edilen bağımsız işletim sistemi. Yeni nesil <strong>Mandalina OS 27 Ailesi</strong> üç sürümle geliyor!</p>
         
         <div class="hero-buttons">
-            <a href="https://drive.google.com/file/d/1az4PAr6GAp3urn_YJWUn7mdDf-ciOfgs/view?usp=sharing" target="_blank" class="btn btn-orange" style="font-size: 17px; padding: 16px 32px;">
-                🚀 GLITCH Final İndir (Arşiv)
+            <a href="#aile" class="btn btn-orange" style="font-size: 17px; padding: 16px 32px;">
+                🍊 27 Ailesini Keşfet
             </a>
             <a href="#surumler" class="btn btn-cyan">
-                📦 Tüm Sürümler
+                📦 Mevcut Sürümler
             </a>
+        </div>
+    </section>
+
+    <!-- ÖZEL KOD BÖLÜMÜ -->
+    <section class="section" style="padding-top: 0;">
+        <div class="secret-section">
+            <p style="color: var(--text-sub); font-size: 14px; margin-bottom: 15px;">🔐 Özel kodunuz var mı? Buraya girin...</p>
+            <div class="secret-input-wrap">
+                <input type="text" id="secretCodeInput" placeholder="Özel kodu yaz...">
+                <button onclick="checkSecretCode()">Gönder</button>
+            </div>
+        </div>
+
+        <div class="surprise-banner" id="surpriseBanner">
+            <span class="emoji">🎉✨👩‍🏫</span>
+            <h2>DÜNYANIN EN İYİ FEN HOCASI: ZEYNEP! 🌟</h2>
+            <p>Bu sürpriz <strong>Zeynep Fen Hocamıza</strong> özel! 💖</p>
+            <p>Bilim, fen ve ışıkla dolu bir dünya için teşekkürler hocam! 🔬🧪✨</p>
+            <p style="font-size: 14px; opacity: 0.8; margin-top: 20px;">— Mandalina OS Ekibi 🍊</p>
         </div>
     </section>
 
     <section class="section" id="hakkinda">
         <h2 class="section-title">Proje Hakkında</h2>
+        <p class="section-sub">Mandalina OS, hafif ve özelleştirilebilir bir işletim sistemi projesidir.</p>
         <div style="background: var(--card-bg); border: 1px solid var(--card-border); padding: 30px; border-radius: 16px; color: var(--text-sub);">
             <p>Mandalina OS, hafif ve özelleştirilebilir bir işletim sistemi projesidir. 3.0 sürümü Visual Basic altyapısıyla başlarken; <strong>GLITCH</strong> sürümü tamamen özelleştirilmiş <strong>Linux</strong> altyapısı üzerine inşa edilmiştir. Yeni nesil <strong>Mandalina OS 27</strong> ailesi ise 1 Ocak 2027'de üç sürümle (Ana, S, Edu) yayında olacak.</p>
         </div>
     </section>
 
+    <!-- MANDALİNA OS 27 AİLESİ -->
+    <section class="section" id="aile">
+        <h2 class="section-title">Mandalina OS 27 Ailesi</h2>
+        <p class="section-sub">Her ihtiyaca özel üç güçlü sürüm. Hepsi 1 Ocak 2027'de yayında!</p>
+
+        <div class="family-grid">
+            <!-- Kart 1: Ana Sürüm -->
+            <div class="family-card">
+                <span class="badge-soon">🔥 YAKINDA</span>
+                <img src="Mandalinaos 27.png" alt="Mandalina OS 27" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/161b22/ff6f00?text=Mandalina+OS+27'">
+                <h3>Mandalina OS 27</h3>
+                <p style="color: var(--text-sub); font-size: 14px;">Yeni nesil masaüstü deneyimi. Akıcı animasyonlar, tam Wine uyumluluk katmanı ve imzalı OTA güncellemeleri.</p>
+                <ul class="feat-list">
+                    <li>Akıcı yeni nesil masaüstü animasyonları</li>
+                    <li>Tam teşekküllü Wine uyumluluk katmanı</li>
+                    <li>Windows uygulamaları ve tarayıcılar için tam ortam benzetimi</li>
+                    <li>İmzalı OTA güncelleme sistemi</li>
+                </ul>
+                <button class="btn-disabled" disabled>📥 İndir (Yakında)</button>
+            </div>
+
+            <!-- Kart 2: S (Small) -->
+            <div class="family-card">
+                <span class="badge-soon">💡 YAKINDA</span>
+                <img src="https://via.placeholder.com/400x180/161b22/00f0ff?text=Mandalina+OS+27+S" alt="Mandalina OS 27 S" class="card-img">
+                <h3>Mandalina OS 27 S</h3>
+                <p style="color: var(--text-sub); font-size: 14px;">Düşük donanımlı bilgisayarları hayata döndüren ultra hafif sürüm. E-atığı önler, acil durum terminalleriyle uyumludur.</p>
+                <ul class="feat-list">
+                    <li>2 GB RAM, Intel Atom/Celeron desteği</li>
+                    <li>Akıllı güç/pil koruması</li>
+                    <li>E-atığı önleme ve sığınak terminal uyumu</li>
+                    <li>Ultra hafif ve hızlı</li>
+                </ul>
+                <button class="btn-disabled" disabled>📥 İndir (Yakında)</button>
+            </div>
+
+            <!-- Kart 3: Edu -->
+            <div class="family-card">
+                <span class="badge-soon">🎓 YAKINDA</span>
+                <img src="https://via.placeholder.com/400x180/161b22/a855f7?text=Mandalina+OS+27+Edu" alt="Mandalina OS 27 Edu" class="card-img">
+                <h3>Mandalina OS 27 Edu</h3>
+                <p style="color: var(--text-sub); font-size: 14px;">Okullar ve akıllı tahtalar için özel eğitim sürümü. Tam dokunmatik destek ve güvenlik kalkanı.</p>
+                <ul class="feat-list">
+                    <li>Tam dokunmatik ekran ve ekran kalemi desteği</li>
+                    <li>EBA / e-Okul entegrasyonu</li>
+                    <li>Çekirdek düzeyinde USB/zararlı yazılım güvenlik kalkanı</li>
+                    <li>Akıllı tahta optimizasyonu</li>
+                </ul>
+                <button class="btn-disabled" disabled>📥 İndir (Yakında)</button>
+            </div>
+        </div>
+    </section>
+
     <section class="section" id="surumler">
-        <h2 class="section-title">Mandalina OS Sürümleri</h2>
+        <h2 class="section-title">Mevcut Sürümler</h2>
+        <p class="section-sub">Şu anda indirilebilir olan arşiv sürümlerimiz.</p>
 
         <div class="warning-banner">
             <strong>⚠️ Önemli Duyuru:</strong> <strong>Mandalina OS 3.0</strong> desteği sona ermiştir (EOL). <strong>GLITCH</strong> sürümü ise <strong>final</strong> sürümüdür ve artık destek almamaktadır. Bu sürümler yalnızca arşiv amaçlı indirilebilir; güvenlik güncellemeleri veya hata düzeltmeleri sağlanmayacaktır. Lütfen Mandalina OS 27'yi bekleyin.
@@ -353,6 +494,63 @@
         function cikisYap() {
             localStorage.removeItem('mandalinos_user');
             location.reload();
+        }
+
+        // === ÖZEL KOD SİSTEMİ ===
+        function checkSecretCode() {
+            const code = document.getElementById('secretCodeInput').value.trim().toLowerCase();
+            
+            if (code === 'zeynep.fen' || code === 'zeynep fen' || code === 'zeynep' || code === 'zeynepfen') {
+                // Sürpriz aktif!
+                document.getElementById('surpriseBanner').classList.add('show');
+                document.body.classList.add('rainbow-mode');
+                document.getElementById('secretCodeInput').value = '';
+                
+                // Sürpriz kutlaması
+                celebrate();
+                
+                // 5 saniye sonra normal moda dön (banner kalır)
+                setTimeout(() => {
+                    document.body.classList.remove('rainbow-mode');
+                }, 15000);
+            } else if (code === '') {
+                alert('Bir kod yazmalısın! 😊');
+            } else {
+                alert('Bu kod geçerli değil! 🤔 (İpucu: en iyi fen hocası...)');
+                document.getElementById('secretCodeInput').value = '';
+            }
+        }
+
+        // Enter tuşu ile kod gönderme
+        document.getElementById('secretCodeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') checkSecretCode();
+        });
+
+        // Konfeti efekti
+        function celebrate() {
+            const colors = ['#ff00ff', '#00ff88', '#ffcc00', '#ff6f00', '#00f0ff', '#a855f7'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.transition = 'all ' + (2 + Math.random() * 3) + 's ease-in';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.style.top = '100vh';
+                    confetti.style.transform = 'rotate(' + (Math.random() * 720) + 'deg)';
+                    confetti.style.opacity = '0';
+                }, 10);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
         }
     </script>
 </body>
