@@ -115,33 +115,14 @@
         .card-img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; margin-bottom: 15px; background: #000; }
         footer { text-align: center; padding: 30px; border-top: 1px solid var(--card-border); color: var(--text-sub); font-size: 13px; background: rgba(6, 8, 12, 0.9); }
 
-        /* Yeni eklenen rozetler */
-        .badge-eol {
-            display: inline-block; background: rgba(218, 54, 51, 0.15); color: #ff6b6b;
-            border: 1px solid #da3633; padding: 3px 12px; border-radius: 20px;
-            font-size: 11px; font-weight: bold; margin-bottom: 8px;
-        }
-        .badge-final {
-            display: inline-block; background: rgba(168, 85, 247, 0.15); color: #c084fc;
-            border: 1px solid var(--accent-purple); padding: 3px 12px; border-radius: 20px;
-            font-size: 11px; font-weight: bold; margin-bottom: 8px;
-        }
-        .badge-soon {
-            display: inline-block; background: rgba(255, 111, 0, 0.15); color: #ffaa4c;
-            border: 1px solid var(--accent-orange); padding: 3px 12px; border-radius: 20px;
-            font-size: 11px; font-weight: bold; margin-bottom: 8px;
-            animation: pulseOrange 2.5s infinite;
-        }
+        .badge-eol { display: inline-block; background: rgba(218, 54, 51, 0.15); color: #ff6b6b; border: 1px solid #da3633; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-bottom: 8px; }
+        .badge-final { display: inline-block; background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid var(--accent-purple); padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-bottom: 8px; }
+        .badge-soon { display: inline-block; background: rgba(255, 111, 0, 0.15); color: #ffaa4c; border: 1px solid var(--accent-orange); padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; margin-bottom: 8px; animation: pulseOrange 2.5s infinite; }
         @keyframes pulseOrange { 0%, 100% { box-shadow: 0 0 5px rgba(255,111,0,0.3); } 50% { box-shadow: 0 0 18px rgba(255,111,0,0.6); } }
 
-        .warning-banner {
-            background: rgba(218, 54, 51, 0.1); border: 1px solid #da3633;
-            border-radius: 12px; padding: 18px 22px; margin-bottom: 30px;
-            color: #ff9e9e; font-size: 14px; line-height: 1.6;
-        }
+        .warning-banner { background: rgba(218, 54, 51, 0.1); border: 1px solid #da3633; border-radius: 12px; padding: 18px 22px; margin-bottom: 30px; color: #ff9e9e; font-size: 14px; line-height: 1.6; }
         .warning-banner strong { color: #ff6b6b; }
 
-        /* 27 Ailesi için özel grid */
         .family-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
         .family-card { background: linear-gradient(145deg, rgba(18,24,36,0.9), rgba(10,15,25,0.9)); border: 1px solid var(--accent-orange); border-radius: 16px; padding: 25px; position: relative; transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
         .family-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-orange), var(--accent-cyan), var(--accent-purple)); }
@@ -152,7 +133,6 @@
         .family-card .feat-list li::before { content: '✓'; color: var(--accent-cyan); font-weight: bold; }
         .btn-disabled { background: #2a2f3a; color: #6b7280; cursor: not-allowed; border: 1px solid #3a3f4a; padding: 12px 24px; border-radius: 8px; font-weight: bold; width: 100%; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
 
-        /* ÖZEL KOD KUTUSU */
         .secret-section { margin: 40px 0; text-align: center; }
         .secret-input-wrap { display: flex; gap: 10px; max-width: 500px; margin: 0 auto; }
         .secret-input-wrap input { flex: 1; padding: 14px 18px; background: rgba(0,0,0,0.5); border: 1px solid var(--accent-purple); color: #fff; border-radius: 10px; font-size: 14px; outline: none; }
@@ -160,7 +140,17 @@
         .secret-input-wrap button { padding: 14px 24px; background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan)); border: none; color: #fff; font-weight: bold; border-radius: 10px; cursor: pointer; transition: transform 0.2s; }
         .secret-input-wrap button:hover { transform: scale(1.05); }
 
-        /* Sürpriz Mod (renkli tema) */
+        .surprise-banner {
+            display: none; background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,136,0.2), rgba(255,204,0,0.2));
+            border: 2px solid #ff00ff; border-radius: 16px; padding: 30px; margin: 40px 0;
+            text-align: center; animation: pulse 2s infinite;
+            box-shadow: 0 0 40px rgba(255,0,255,0.5);
+        }
+        .surprise-banner.show { display: block; }
+        .surprise-banner h2 { color: #ff00ff; font-size: 32px; margin: 0 0 15px; text-shadow: 0 0 20px #ff00ff; }
+        .surprise-banner p { color: #fff; font-size: 18px; margin: 10px 0; }
+        .surprise-banner .emoji { font-size: 60px; display: block; margin: 15px 0; }
+
         body.rainbow-mode {
             --accent-orange: #ff00ff;
             --accent-cyan: #00ff88;
@@ -177,20 +167,6 @@
         body.rainbow-mode .logo { color: #ff00ff; text-shadow: 0 0 20px #ff00ff; }
         body.rainbow-mode h1.hero-title { color: #ffcc00; text-shadow: 0 0 30px #ff00ff; animation: rainbowText 3s infinite; }
         @keyframes rainbowText { 0%, 100% { color: #ff00ff; } 33% { color: #00ff88; } 66% { color: #ffcc00; } }
-
-        .surprise-banner {
-            display: none; background: linear-gradient(135deg, rgba(255,0,255,0.2), rgba(0,255,136,0.2), rgba(255,204,0,0.2));
-            border: 2px solid #ff00ff; border-radius: 16px; padding: 30px; margin: 40px 0;
-            text-align: center; animation: pulse 2s infinite;
-            box-shadow: 0 0 40px rgba(255,0,255,0.5);
-        }
-        .surprise-banner.show { display: block; }
-        .surprise-banner h2 { color: #ff00ff; font-size: 32px; margin: 0 0 15px; text-shadow: 0 0 20px #ff00ff; }
-        .surprise-banner p { color: #fff; font-size: 18px; margin: 10px 0; }
-        .surprise-banner .emoji { font-size: 60px; display: block; margin: 15px 0; }
-
-        /* Hero görseli */
-        .hero-image { max-width: 500px; margin: 40px auto 0; border-radius: 16px; box-shadow: 0 0 40px rgba(255,111,0,0.4); border: 1px solid rgba(255,111,0,0.3); }
     </style>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
@@ -205,7 +181,7 @@
         <div class="glow-orb orb-3"></div>
     </div>
 
-    <!-- GİRİŞ / KAYIT PENCERESİ (varsayılan olarak gizli) -->
+    <!-- GİRİŞ / KAYIT PENCERESİ (varsayılan olarak gizli, sadece butonla açılır) -->
     <div class="auth-overlay" id="authModal" style="display:none;">
         <div class="auth-card">
             <h2 style="color: var(--accent-orange); margin-top: 0;">Mandalina OS Portal</h2>
@@ -255,12 +231,8 @@
         <p class="hero-subtitle">Linux çekirdekli, sıfırdan inşa edilen bağımsız işletim sistemi. Yeni nesil <strong>Mandalina OS 27 Ailesi</strong> üç sürümle geliyor!</p>
         
         <div class="hero-buttons">
-            <a href="#aile" class="btn btn-orange" style="font-size: 17px; padding: 16px 32px;">
-                🍊 27 Ailesini Keşfet
-            </a>
-            <a href="#surumler" class="btn btn-cyan">
-                📦 Mevcut Sürümler
-            </a>
+            <a href="#aile" class="btn btn-orange" style="font-size: 17px; padding: 16px 32px;">🍊 27 Ailesini Keşfet</a>
+            <a href="#surumler" class="btn btn-cyan">📦 Mevcut Sürümler</a>
         </div>
     </section>
 
@@ -281,6 +253,22 @@
             <p>Bilim, fen ve ışıkla dolu bir dünya için teşekkürler hocam! 🔬🧪✨</p>
             <p style="font-size: 14px; opacity: 0.8; margin-top: 20px;">— Mandalina OS Ekibi 🍊</p>
         </div>
+
+        <div class="surprise-banner" id="babaBanner" style="background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(168,85,247,0.2)); border-color: #00f0ff;">
+            <span class="emoji">👑💙🦸‍♂️</span>
+            <h2 style="color: #00f0ff; text-shadow: 0 0 20px #00f0ff;">DÜNYANIN EN İYİ BABASI! 👑</h2>
+            <p>Canım babama kocaman sevgiler! 💙</p>
+            <p>Her zaman yanımda olduğun için teşekkürler baba! 🦸‍♂️✨</p>
+            <p style="font-size: 14px; opacity: 0.8; margin-top: 20px;">— Mandalina OS Ekibi 🍊</p>
+        </div>
+
+        <div class="surprise-banner" id="anneBanner" style="background: linear-gradient(135deg, rgba(255,111,0,0.2), rgba(255,0,255,0.2)); border-color: #ff6f00;">
+            <span class="emoji">💖🌸👩‍🍼</span>
+            <h2 style="color: #ff6f00; text-shadow: 0 0 20px #ff6f00;">DÜNYANIN EN İYİ ANNESİ! 💖</h2>
+            <p>Canım anneme kocaman sevgiler! 🌸</p>
+            <p>Sevgin ve emeğin için teşekkürler anne! 👩‍🍼✨</p>
+            <p style="font-size: 14px; opacity: 0.8; margin-top: 20px;">— Mandalina OS Ekibi 🍊</p>
+        </div>
     </section>
 
     <section class="section" id="hakkinda">
@@ -297,7 +285,6 @@
         <p class="section-sub">Her ihtiyaca özel üç güçlü sürüm. Hepsi 1 Ocak 2027'de yayında!</p>
 
         <div class="family-grid">
-            <!-- Kart 1: Ana Sürüm -->
             <div class="family-card">
                 <span class="badge-soon">🔥 YAKINDA</span>
                 <img src="Mandalinaos 27.png" alt="Mandalina OS 27" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/161b22/ff6f00?text=Mandalina+OS+27'">
@@ -312,7 +299,6 @@
                 <button class="btn-disabled" disabled>📥 İndir (Yakında)</button>
             </div>
 
-            <!-- Kart 2: S (Small) -->
             <div class="family-card">
                 <span class="badge-soon">💡 YAKINDA</span>
                 <img src="https://via.placeholder.com/400x180/161b22/00f0ff?text=Mandalina+OS+27+S" alt="Mandalina OS 27 S" class="card-img">
@@ -327,7 +313,6 @@
                 <button class="btn-disabled" disabled>📥 İndir (Yakında)</button>
             </div>
 
-            <!-- Kart 3: Edu -->
             <div class="family-card">
                 <span class="badge-soon">🎓 YAKINDA</span>
                 <img src="https://via.placeholder.com/400x180/161b22/a855f7?text=Mandalina+OS+27+Edu" alt="Mandalina OS 27 Edu" class="card-img">
@@ -353,7 +338,6 @@
         </div>
 
         <div class="card-grid">
-            <!-- GLITCH (FINAL) -->
             <div class="card" style="border: 2px solid var(--accent-purple); box-shadow: 0 0 20px rgba(168,85,247,0.2);">
                 <span class="badge-final">🏁 FINAL · DESTEK YOK</span>
                 <img src="mandalinaos-glitch.png" alt="GLITCH Final" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/121824/a855f7?text=GLITCH+FINAL'">
@@ -362,7 +346,6 @@
                 <a href="https://drive.google.com/file/d/1az4PAr6GAp3urn_YJWUn7mdDf-ciOfgs/view?usp=sharing" target="_blank" class="btn btn-cyan" style="width:100%; justify-content:center;">Arşivden İndir</a>
             </div>
 
-            <!-- Mandalina OS 3.0 (EOL) -->
             <div class="card" style="border: 2px solid #da3633; box-shadow: 0 0 20px rgba(218,54,51,0.2);">
                 <span class="badge-eol">⛔ EOL · DESTEK BİTTİ</span>
                 <img src="Mandalinaos 3.0-walper.png" alt="Mandalina OS 3.0" class="card-img" onerror="this.src='https://via.placeholder.com/400x180/161b22/da3633?text=Mandalina+OS+3.0'">
@@ -499,26 +482,38 @@
         // === ÖZEL KOD SİSTEMİ ===
         function checkSecretCode() {
             const code = document.getElementById('secretCodeInput').value.trim().toLowerCase();
-            
+            const zeynepBanner = document.getElementById('surpriseBanner');
+            const babaBanner = document.getElementById('babaBanner');
+            const anneBanner = document.getElementById('anneBanner');
+
+            // Önce hepsini gizle
+            zeynepBanner.classList.remove('show');
+            babaBanner.classList.remove('show');
+            anneBanner.classList.remove('show');
+
             if (code === 'zeynep.fen' || code === 'zeynep fen' || code === 'zeynep' || code === 'zeynepfen') {
-                // Sürpriz aktif!
-                document.getElementById('surpriseBanner').classList.add('show');
+                zeynepBanner.classList.add('show');
                 document.body.classList.add('rainbow-mode');
-                document.getElementById('secretCodeInput').value = '';
-                
-                // Sürpriz kutlaması
                 celebrate();
-                
-                // 5 saniye sonra normal moda dön (banner kalır)
                 setTimeout(() => {
                     document.body.classList.remove('rainbow-mode');
                 }, 15000);
+                alert("🎉 Sürpriz aktif! Dünyanın en iyi fen hocası Zeynep'e selamlar!");
+            } else if (code === 'babam') {
+                babaBanner.classList.add('show');
+                celebrate();
+                alert("👑 Sürpriz aktif! Dünyanın en iyi babası sensin!");
+            } else if (code === 'annem') {
+                anneBanner.classList.add('show');
+                celebrate();
+                alert("💖 Sürpriz aktif! Dünyanın en iyi annesi sensin!");
             } else if (code === '') {
                 alert('Bir kod yazmalısın! 😊');
             } else {
-                alert('Bu kod geçerli değil! 🤔 (İpucu: en iyi fen hocası...)');
-                document.getElementById('secretCodeInput').value = '';
+                alert('Bu kod geçerli değil! 🤔');
             }
+
+            document.getElementById('secretCodeInput').value = '';
         }
 
         // Enter tuşu ile kod gönderme
